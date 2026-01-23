@@ -1,0 +1,131 @@
+@import '../abstracts/variables';
+@import '../abstracts/mixins';
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: $color-bg;
+  // Gradiente de fundo sutil
+  background-image: radial-gradient(circle at 70% 30%, rgba($color-accent, 0.15) 0%, $color-bg 70%);
+  overflow: hidden;
+  padding: 10rem 0; // Espaço para não colar no topo/base
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; // Texto um pouco maior que a imagem
+    gap: 4rem;
+    align-items: center;
+
+    @media (max-width: 992px) {
+      grid-template-columns: 1fr; // Coluna única em telas menores
+      text-align: center;
+    }
+  }
+
+  // --- COLUNA DO TEXTO ---
+  &__content {
+    z-index: 2;
+    @media (max-width: 992px) { margin: 0 auto; }
+  }
+
+  // ... (estilos de __greeting, __name, __subtitle iguais ao anterior)
+
+  // CURSOR PISCANTE CORRIGIDO
+  .cursor {
+    display: inline-block;
+    color: $color-accent;
+    margin-left: 2px;
+    font-weight: 700;
+    animation: blink 1s step-end infinite;
+    
+    &::after {
+      content: '_'; // Usa um underscore em vez de uma barra
+    }
+  }
+
+  // ... (estilos de __description, __actions iguais ao anterior)
+
+
+  // --- COLUNA DA IMAGEM (NOVO) ---
+  &__image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+
+    @media (max-width: 992px) {
+      order: -1; // Imagem vem antes do texto no mobile
+      margin-bottom: 4rem;
+    }
+  }
+
+  &__image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; // Forma orgânica moderna
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    transform: perspective(1000px) rotateY(-10deg) rotateX(5deg); // Leve efeito 3D
+    transition: all 0.5s ease;
+
+    &:hover {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
+      box-shadow: 0 30px 60px rgba($color-accent, 0.2);
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(20%) contrast(110%); // Tratamento leve na foto
+    transition: all 0.5s ease;
+
+    &:hover { filter: grayscale(0%); }
+  }
+
+  // Brilho atrás da imagem
+  &__image-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba($color-accent, 0.4) 0%, rgba($color-bg, 0) 70%);
+    filter: blur(50px);
+    z-index: -1;
+    opacity: 0.7;
+  }
+
+  // --- INDICADOR DE SCROLL (Posição Reforçada) ---
+  .scroll-down {
+    position: absolute;
+    bottom: 2rem; // Distância da base
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.7;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 10;
+    cursor: pointer;
+
+    &:hover { 
+      opacity: 1;
+      transform: translateX(-50%) translateY(5px);
+    }
+  }
+
+  // ... (estilos de .scroll-mouse e animação iguais ao anterior)
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}

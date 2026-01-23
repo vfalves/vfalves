@@ -1,0 +1,23 @@
+// Importando fontes do Google (Inter + Space Grotesk)
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap');
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  color: $color-text-heading;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+h1 { font-size: 5.6rem; letter-spacing: -2px; }
+h2 { font-size: 4.0rem; letter-spacing: -1px; }
+h3 { font-size: 2.8rem; color: $color-accent; } // Subtítulos com a cor neon
+
+p { margin-bottom: 1.5rem; }
+
+// Classe utilitária para texto gradiente (efeito moderno)
+.text-gradient {
+  background: linear-gradient(90deg, $color-accent, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

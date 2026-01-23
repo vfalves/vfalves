@@ -1,0 +1,1130 @@
+// --- VARIÁVEIS ---
+$bg-color: #0b0c10;
+$surface-color: #1f2833;
+$text-main: #c5c6c7;
+$text-white: #ffffff;
+$accent-color: #66fcf1;
+$font-body: 'Inter', sans-serif;
+$font-heading: 'Space Grotesk', sans-serif;
+
+// --- RESET ---
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 62.5%; }
+body {
+    background-color: $bg-color;
+    color: $text-main;
+    font-family: $font-body;
+    font-size: 1.6rem;
+    overflow-x: hidden;
+}
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+// --- NAVBAR ---
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba($bg-color, 0.95);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo-link { width: 140px; display: block; img { width: 100%; height: auto; } }
+
+// --- MENU HOVER (LÓGICA DO MENU SUSPENSO) ---
+.menu-wrapper {
+    position: relative; 
+    padding: 20px 0 20px 30px; // Cria área segura pro mouse
+    cursor: pointer;
+
+    // Ícone das Barras
+    .menu-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end; 
+        gap: 6px;
+
+        .bar {
+            width: 35px;
+            height: 3px;
+            background-color: $accent-color;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+    }
+
+    // O Menu Dropdown (Escondido por padrão)
+    .dropdown-menu {
+        position: absolute;
+        top: 100%; 
+        right: 0;
+        width: 220px;
+        background-color: $surface-color;
+        border: 1px solid rgba($accent-color, 0.3);
+        border-radius: 8px;
+        padding: 1rem 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+
+        .nav-link {
+            display: block;
+            padding: 1rem 2rem;
+            color: $text-main;
+            font-weight: 600;
+            border-left: 3px solid transparent;
+
+            &:hover {
+                background: rgba($accent-color, 0.1);
+                color: $accent-color;
+                border-left-color: $accent-color;
+                padding-left: 2.5rem;
+            }
+        }
+    }
+
+    // AO PASSAR O MOUSE (HOVER)
+    &:hover {
+        .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .menu-icon .bar {
+            background-color: $text-white;
+            &:nth-child(2) { width: 25px; } 
+        }
+    }
+}
+
+// --- HERO SECTION ---
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 8rem;
+    
+    .hero-grid {
+        display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4rem;
+        @media (max-width: 900px) { grid-template-columns: 1fr; text-align: center; .hero-img-container { order: -1; } }
+    }
+    .greeting { color: $accent-color; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
+    .name { font-family: $font-heading; font-size: clamp(4rem, 5vw, 7rem); color: $text-white; line-height: 1.1; margin-bottom: 1rem; }
+    .subtitle {
+        font-size: 2.4rem; margin-bottom: 2rem;
+        .txt-type { color: $text-white; font-weight: 700; }
+        .cursor { color: $accent-color; margin-left: 5px; animation: blink 1s infinite; }
+    }
+    .description { max-width: 500px; margin-bottom: 3rem; line-height: 1.6; @media (max-width: 900px) { margin: 0 auto 3rem auto; } }
+    
+    .btn { padding: 1.2rem 3rem; border-radius: 4px; font-weight: 600; display: inline-block; margin-right: 1.5rem; }
+    .btn-primary { background: $accent-color; color: $bg-color; &:hover { background: $text-white; } }
+    .btn-outline { border: 1px solid $accent-color; color: $accent-color; &:hover { background: rgba($accent-color, 0.1); } }
+
+    .hero-img-container { display: flex; justify-content: center; }
+    .img-wrapper {
+        position: relative; max-width: 400px; border-radius: 20px; z-index: 2;
+        .hero-photo { border-radius: 20px; filter: grayscale(20%); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .glow-effect { position: absolute; top: 50%; left: 50%; width: 120%; height: 120%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba($accent-color, 0.3), transparent 70%); z-index: -1; filter: blur(40px); }
+    }
+}
+
+.scroll-down {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; opacity: 0.7;
+    .mouse { width: 26px; height: 40px; border: 2px solid $text-main; border-radius: 20px; position: relative; margin-bottom: 10px; .wheel { width: 4px; height: 8px; background: $accent-color; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); animation: wheel 2s infinite; } }
+}
+
+// --- BIO SECTION ---
+.bio {
+    padding: 10rem 0;
+    .bio-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: start; @media (max-width: 768px) { grid-template-columns: 1fr; } }
+    .photo-container {
+        position: relative; z-index: 1; margin-bottom: 3rem;
+        .bio-photo { border-radius: 8px; filter: grayscale(100%); transition: 0.5s; position: relative; z-index: 2; &:hover { filter: grayscale(0%); transform: translate(-5px, -5px); } }
+        .frame-decoration { position: absolute; top: 20px; left: 20px; width: 100%; height: 100%; border: 3px solid $accent-color; border-radius: 8px; z-index: -1; transition: 0.5s; }
+        &:hover .frame-decoration { transform: translate(10px, 10px); }
+    }
+    .tech-stack { display: flex; justify-content: center; gap: 2rem; font-size: 3rem; color: darken($text-main, 20%); i { transition: 0.3s; &:hover { color: $accent-color; transform: translateY(-5px); } } }
+    .section-title { font-family: $font-heading; font-size: 4rem; color: $text-white; margin-bottom: 2rem; .highlight { color: $accent-color; } }
+    .stats { display: flex; gap: 4rem; margin-top: 3rem; strong { font-size: 3rem; color: $accent-color; display: block; } }
+}
+
+// --- PORTFOLIO ---
+.portfolio {
+    padding: 8rem 0; background: darken($bg-color, 2%);
+    .masonry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+    .project-card {
+        position: relative; border-radius: 8px; overflow: hidden; cursor: pointer;
+        img { width: 100%; transition: 0.5s; }
+        .overlay { position: absolute; inset: 0; background: rgba($bg-color, 0.9); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; h3 { color: $text-white; font-size: 2rem; } p { color: $accent-color; } }
+        &:hover { img { transform: scale(1.1); } .overlay { opacity: 1; } }
+    }
+}
+
+// --- CONTATO ---
+.contact {
+    padding: 8rem 0; text-align: center;
+    .contact-form {
+        max-width: 600px; margin: 3rem auto;
+        input, textarea { width: 100%; padding: 1.5rem; margin-bottom: 1.5rem; background: $surface-color; border: 1px solid transparent; color: $text-white; border-radius: 4px; &:focus { outline: none; border-color: $accent-color; } }
+        button { width: 100%; cursor: pointer; border: none; }
+    }
+}
+
+footer { padding: 3rem; text-align: center; border-top: 1px solid $surface-color; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes wheel { 100% { opacity: 0; transform: translate(-50%, 15px); } }
+
+// --- ESTILOS DA PÁGINA DE BIOGRAFIA ---
+
+// 1. Hero da Bio
+.bio-hero {
+    padding: 12rem 0 8rem;
+    
+    .bio-hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 6rem;
+        align-items: center;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+    }
+
+    .bio-image-wrapper {
+        position: relative;
+        
+        .profile-pic {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0px rgba($accent-color, 0.1); // Sombra sólida estilosa
+            filter: grayscale(100%);
+            transition: 0.5s;
+            margin: 0 auto;
+
+            &:hover {
+                filter: grayscale(0%);
+                transform: translate(-5px, -5px);
+                box-shadow: 25px 25px 0px rgba($accent-color, 0.2);
+            }
+        }
+
+        .floating-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: $surface-color;
+            border: 1px solid $accent-color;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: $text-white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            
+            i { color: $accent-color; }
+            
+            @media (max-width: 900px) { right: 50%; transform: translateX(50%); }
+        }
+    }
+
+    .page-title {
+        font-family: $font-heading;
+        font-size: 5rem;
+        color: $text-white;
+        margin-bottom: 2rem;
+        line-height: 1.1;
+        
+        .highlight {
+            color: $accent-color;
+            position: relative;
+            display: inline-block;
+            
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 5px;
+                left: 0;
+                width: 100%;
+                height: 10px;
+                background: rgba($accent-color, 0.2);
+                z-index: -1;
+            }
+        }
+    }
+
+    .lead-text {
+        font-size: 1.8rem;
+        line-height: 1.8;
+        margin-bottom: 3rem;
+        opacity: 0.9;
+    }
+
+    .bio-actions {
+        display: flex;
+        gap: 2rem;
+        @media (max-width: 900px) { justify-content: center; }
+    }
+}
+
+// 2. Timeline (Linha do Tempo)
+.timeline-section {
+    padding: 8rem 0;
+    background: darken($bg-color, 3%);
+    
+    .section-heading {
+        text-align: center;
+        font-family: $font-heading;
+        font-size: 3.5rem;
+        color: $text-white;
+        margin-bottom: 5rem;
+    }
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    
+    // A Linha Vertical Central
+    &::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        background: rgba($accent-color, 0.3);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -1px;
+    }
+    
+    .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        background-color: inherit;
+        width: 50%;
+        opacity: 0; // Para animação JS
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+        
+        &.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        // A bolinha na linha
+        &::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: $bg-color;
+            border: 3px solid $accent-color;
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px $accent-color;
+        }
+
+        // Card de Conteúdo
+        .timeline-content {
+            padding: 2rem;
+            background: $surface-color;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            
+            .date {
+                color: $accent-color;
+                font-weight: bold;
+                font-size: 1.4rem;
+                display: block;
+                margin-bottom: 0.5rem;
+            }
+            
+            h3 {
+                color: $text-white;
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            p { font-size: 1.5rem; opacity: 0.8; }
+        }
+    }
+
+    // Alternância Esquerda/Direita
+    .timeline-item:nth-child(odd) {
+        left: 0;
+    }
+    
+    .timeline-item:nth-child(even) {
+        left: 50%;
+        
+        &::after {
+            left: -10px;
+        }
+    }
+
+    // Responsivo Mobile da Timeline
+    @media (max-width: 768px) {
+        &::after { left: 31px; }
+        
+        .timeline-item {
+            width: 100%;
+            padding-left: 70px;
+            padding-right: 25px;
+            
+            &::after { left: 21px; }
+            
+            &:nth-child(even) { left: 0%; }
+        }
+    }
+}
+
+// 3. Skills Grid
+.skills-section {
+    padding: 8rem 0;
+    text-align: center;
+    
+    .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .skill-card {
+        background: $surface-color;
+        padding: 1.5rem 3rem;
+        border-radius: 50px;
+        border: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: $text-white;
+        font-size: 1.6rem;
+        transition: 0.3s;
+        cursor: default;
+        
+        i { color: $accent-color; font-size: 2rem; }
+        
+        &:hover {
+            border-color: $accent-color;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba($accent-color, 0.2);
+        }
+    }
+}
+
+// =========================================
+// PÁGINA DE BIOGRAFIA (BIO.HTML)
+// =========================================
+
+.bio-header {
+    padding: 12rem 0 8rem;
+    background-color: $bg-color;
+    
+    .bio-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 6rem;
+        align-items: center;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+    }
+
+    // Foto Executiva
+    .bio-image-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+
+        .image-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba($accent-color, 0.3);
+            
+            .profile-exec {
+                width: 100%;
+                max-width: 450px;
+                display: block;
+                filter: grayscale(100%);
+                transition: 0.5s ease;
+
+                &:hover {
+                    filter: grayscale(0%);
+                    transform: scale(1.02);
+                }
+            }
+        }
+
+        // Selo de Experiência
+        .experience-badge {
+            position: absolute;
+            bottom: -30px;
+            right: 20px;
+            background: $surface-color;
+            border: 1px solid $accent-color;
+            padding: 1.5rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            
+            @media (max-width: 900px) { right: 50%; transform: translateX(50%); }
+
+            .years {
+                display: block;
+                font-family: $font-heading;
+                font-size: 3.5rem;
+                font-weight: 700;
+                color: $accent-color;
+                line-height: 1;
+            }
+            .label {
+                font-size: 1.2rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: $text-main;
+            }
+        }
+    }
+
+    // Texto da Bio
+    .bio-text {
+        .tag-line {
+            color: $accent-color;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h1 {
+            font-family: $font-heading;
+            font-size: 4.5rem;
+            color: $text-white;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            
+            .highlight { color: $accent-color; }
+        }
+
+        .lead {
+            font-size: 1.8rem;
+            color: $text-white;
+            margin-bottom: 2rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .signature {
+            margin-top: 3rem;
+            font-family: 'cursive'; // Pode usar uma fonte estilo assinatura se quiser
+            font-size: 2rem;
+            color: $accent-color;
+        }
+    }
+}
+
+// TIMELINE (Linha do Tempo)
+.career-timeline {
+    padding: 8rem 0;
+    background: darken($bg-color, 3%);
+    position: relative;
+
+    .center { text-align: center; margin-bottom: 5rem; font-family: $font-heading; font-size: 3.5rem; color: $text-white; }
+
+    .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+
+        // Linha Central
+        &::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: $surface-color;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
+    .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        width: 50%;
+        box-sizing: border-box;
+
+        &.left { left: 0; text-align: right; }
+        &.right { left: 50%; text-align: left; }
+
+        // Bolinha
+        &::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: $accent-color;
+            border: 4px solid $bg-color;
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        &.left::after { right: -10px; }
+        &.right::after { left: -10px; }
+
+        .content {
+            padding: 2rem;
+            background: $surface-color;
+            border-radius: 8px;
+            position: relative;
+            transition: 0.3s;
+            border: 1px solid transparent;
+
+            &:hover {
+                border-color: $accent-color;
+                transform: translateY(-5px);
+            }
+
+            .date {
+                font-weight: bold;
+                color: $accent-color;
+                display: block;
+                margin-bottom: 0.5rem;
+            }
+
+            h3 { font-family: $font-heading; font-size: 2rem; margin-bottom: 1rem; color: $text-white; }
+        }
+
+        @media (max-width: 768px) {
+            width: 100%;
+            padding-left: 50px;
+            padding-right: 0;
+            &.left, &.right { left: 0; text-align: left; }
+            
+            &.left::after, &.right::after { left: 18px; }
+            
+            .timeline::after { left: 30px; } // Ajuste da linha no mobile
+        }
+    }
+}
+
+// TECH GRID
+.tech-grid-section {
+    padding: 8rem 0;
+    text-align: center;
+    
+    .center { margin-bottom: 4rem; color: $text-white; font-family: $font-heading; font-size: 3rem; }
+
+    .tech-grid {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .tech-card {
+        background: $surface-color;
+        padding: 2rem;
+        border-radius: 12px;
+        width: 200px;
+        transition: 0.3s;
+        border: 1px solid rgba(255,255,255,0.05);
+
+        i {
+            font-size: 4rem;
+            color: $accent-color;
+            margin-bottom: 1rem;
+        }
+
+        h3 { color: $text-white; margin-bottom: 0.5rem; }
+        p { font-size: 1.2rem; opacity: 0.7; }
+
+        &:hover {
+            background: lighten($surface-color, 5%);
+            transform: translateY(-5px);
+        }
+    }
+}
+
+// =========================================
+// PÁGINA DE PORTFÓLIO (NOVO CSS)
+// =========================================
+
+// 1. Hero Específico
+.port-hero {
+    padding: 14rem 0 8rem;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, rgba($accent-color, 0.15), transparent 70%);
+
+    .port-title {
+        font-family: $font-heading;
+        font-size: 4.5rem;
+        color: $text-white;
+        margin-bottom: 2rem;
+        
+        .highlight { 
+            color: $accent-color; 
+            border-bottom: 3px solid rgba($accent-color, 0.3);
+        }
+    }
+
+    .port-subtitle {
+        font-size: 1.8rem;
+        color: darken($text-main, 10%);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+}
+
+// 2. Showcase Zig-Zag
+.projects-showcase {
+    padding: 5rem 0 10rem;
+
+    .project-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8rem; // Espaço generoso entre texto e imagem
+        align-items: center;
+        margin-bottom: 15rem; // Espaço entre um projeto e outro
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            margin-bottom: 8rem;
+        }
+
+        // Conteúdo textual
+        .project-content {
+            .project-cat {
+                display: block;
+                color: $accent-color;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                margin-bottom: 1rem;
+                font-size: 1.2rem;
+            }
+
+            h2 {
+                font-family: $font-heading;
+                font-size: 3.5rem;
+                color: $text-white;
+                margin-bottom: 3rem;
+            }
+
+            // Blocos de Storytelling (Desafio vs Solução)
+            .project-story {
+                margin-bottom: 3rem;
+
+                .story-block {
+                    margin-bottom: 2rem;
+                    
+                    strong {
+                        display: block;
+                        color: $text-white;
+                        font-size: 1.8rem;
+                        margin-bottom: 0.5rem;
+                        
+                        i { color: $accent-color; margin-right: 8px; }
+                    }
+                    
+                    p {
+                        font-size: 1.5rem;
+                        line-height: 1.6;
+                        color: darken($text-main, 10%);
+                        border-left: 2px solid rgba(255,255,255,0.1);
+                        padding-left: 1.5rem;
+                    }
+                }
+            }
+
+            // Badges de Tecnologia
+            .tech-badges {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                margin-bottom: 3rem;
+
+                .badge {
+                    background: rgba($surface-color, 0.8);
+                    border: 1px solid rgba(255,255,255,0.1);
+                    padding: 0.8rem 1.5rem;
+                    border-radius: 50px;
+                    font-size: 1.3rem;
+                    color: $text-white;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: 0.3s;
+
+                    &:hover {
+                        border-color: $accent-color;
+                        color: $accent-color;
+                        transform: translateY(-2px);
+                    }
+                }
+            }
+        }
+
+        // Imagem do Projeto
+        .project-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.5s;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+                transition: 0.5s;
+            }
+
+            &:hover {
+                transform: scale(1.02);
+                border-color: $accent-color;
+            }
+        }
+
+        // Lógica Zig-Zag (Inverte a ordem)
+        &.reverse {
+            .project-content { order: 2; }
+            .project-image { order: 1; }
+
+            @media (max-width: 900px) {
+                .project-content { order: 1; } // No mobile volta ao normal
+                .project-image { order: 2; }
+            }
+        }
+    }
+}
+
+// 3. Code Quality (Janela VS Code)
+.code-quality-section {
+    padding: 10rem 0;
+    background: darken($bg-color, 3%);
+
+    .quality-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: center;
+
+        @media (max-width: 900px) { grid-template-columns: 1fr; }
+    }
+
+    .quality-text {
+        h2 { font-family: $font-heading; font-size: 3.5rem; color: $text-white; margin-bottom: 2rem; }
+        .highlight { color: $accent-color; }
+        p { font-size: 1.6rem; margin-bottom: 2rem; }
+
+        .check-list {
+            li {
+                margin-bottom: 1.5rem;
+                font-size: 1.6rem;
+                i { color: $accent-color; margin-right: 1rem; }
+            }
+        }
+    }
+
+    // Estilo da Janela VS Code
+    .vscode-window {
+        background: #1e1e1e; // Fundo escuro clássico IDE
+        border-radius: 8px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        overflow: hidden;
+        border: 1px solid #333;
+        font-family: 'Consolas', monospace;
+
+        .vscode-header {
+            background: #252526;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #333;
+
+            .dots {
+                display: flex; gap: 6px; margin-right: 15px;
+                .dot { width: 12px; height: 12px; border-radius: 50%; }
+                .red { background: #ff5f56; }
+                .yellow { background: #ffbd2e; }
+                .green { background: #27c93f; }
+            }
+
+            .filename { color: #ccc; font-size: 1.2rem; }
+        }
+
+        .vscode-body {
+            padding: 2rem;
+            color: #d4d4d4;
+            font-size: 1.5rem;
+            line-height: 1.6;
+
+            // Syntax Highlighting Simulado
+            .keyword { color: #569cd6; }
+            .class-name { color: #4ec9b0; }
+            .annotation { color: #dcdcaa; }
+            .type { color: #569cd6; }
+            .function { color: #dcdcaa; }
+            .string { color: #ce9178; }
+        }
+    }
+}
+
+
+
+.portfolio-cta {
+    text-align: center;
+    padding: 8rem 0;
+    h2 { font-family: $font-heading; font-size: 3rem; color: $text-white; margin-bottom: 2rem; }
+}
+
+// =========================================
+// PÁGINA DE SERVIÇOS (SERVICOS.HTML)
+// =========================================
+
+// 1. Hero Services
+.serv-hero {
+    padding: 14rem 0 8rem;
+    text-align: center;
+    background: linear-gradient(to bottom, $bg-color, darken($bg-color, 2%));
+
+    .hero-tag {
+        display: inline-block;
+        color: $accent-color;
+        border: 1px solid rgba($accent-color, 0.3);
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        letter-spacing: 1px;
+    }
+
+    .serv-title {
+        font-family: $font-heading;
+        font-size: 5rem;
+        color: $text-white;
+        margin-bottom: 2rem;
+        line-height: 1.1;
+
+        .highlight { color: $accent-color; }
+    }
+
+    .serv-subtitle {
+        font-size: 1.8rem;
+        color: darken($text-main, 10%);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+}
+
+// 2. Cards de Serviços
+.services-grid-section {
+    padding: 5rem 0 10rem;
+    
+    .serv-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+    }
+
+    .serv-card {
+        background: $surface-color;
+        padding: 4rem 3rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.05);
+        transition: 0.4s ease;
+        position: relative;
+        overflow: hidden;
+
+        // Destaque para o card do meio
+        &.featured {
+            background: linear-gradient(145deg, $surface-color, lighten($surface-color, 3%));
+            border-color: rgba($accent-color, 0.3);
+            transform: translateY(-10px);
+        }
+
+        .icon-box {
+            font-size: 3.5rem;
+            color: $accent-color;
+            margin-bottom: 2rem;
+            background: rgba($accent-color, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        h3 {
+            color: $text-white;
+            font-family: $font-heading;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .serv-features {
+            li {
+                margin-bottom: 1rem;
+                font-size: 1.4rem;
+                color: darken($text-main, 10%);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                i { color: $accent-color; font-size: 1.2rem; }
+            }
+        }
+
+        &:hover {
+            transform: translateY(-10px);
+            border-color: $accent-color;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+    }
+}
+
+// 3. Processo de Trabalho (Workflow)
+.process-section {
+    padding: 10rem 0;
+    background: darken($bg-color, 3%);
+
+    .section-heading { text-align: center; color: $text-white; font-family: $font-heading; font-size: 3.5rem; margin-bottom: 6rem; }
+
+    .process-steps {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2rem;
+        
+        @media (max-width: 900px) {
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+
+            .step-num {
+                display: block;
+                font-size: 4rem;
+                font-weight: bold;
+                color: rgba($accent-color, 0.2);
+                margin-bottom: 1rem;
+                font-family: $font-heading;
+            }
+
+            h3 { color: $text-white; margin-bottom: 1rem; font-size: 2rem; }
+            p { font-size: 1.4rem; line-height: 1.5; }
+        }
+
+        .step-connector {
+            flex: 1;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            margin-top: 30px; // Alinha com o meio dos números aproximadamente
+            position: relative;
+            
+            &::after {
+                content: '→';
+                position: absolute;
+                right: -10px;
+                top: -13px;
+                color: rgba(255,255,255,0.1);
+                font-size: 2rem;
+            }
+
+            @media (max-width: 900px) {
+                display: none; // Esconde a linha no mobile
+            }
+        }
+    }
+}
+
+// 4. FAQ Técnico
+.tech-faq {
+    padding: 10rem 0;
+    
+    .section-heading { text-align: center; color: $text-white; font-family: $font-heading; font-size: 3rem; margin-bottom: 5rem; }
+
+    .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 4rem;
+    }
+
+    .faq-item {
+        h4 {
+            color: $text-white;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+            i { color: $accent-color; }
+        }
+        
+        p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: darken($text-main, 10%);
+            border-left: 2px solid $surface-color;
+            padding-left: 1.5rem;
+        }
+    }
+}
+
+.services-cta {
+    text-align: center;
+    padding: 8rem 0;
+    background: radial-gradient(circle at 50% 50%, rgba($accent-color, 0.1), transparent 70%);
+    
+    h2 { font-family: $font-heading; font-size: 3rem; color: $text-white; margin-bottom: 1rem; }
+}

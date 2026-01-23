@@ -1,0 +1,108 @@
+@import '../abstracts/variables';
+
+.bio {
+  padding: 8rem 0;
+
+  .grid-bio {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; // Coluna da imagem menor, texto maior
+    gap: 5rem;
+    align-items: start;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr; // Coluna única no mobile
+      gap: 3rem;
+    }
+  }
+
+  // --- SIDEBAR (Imagem e Techs) ---
+  &__sidebar {
+    position: sticky;
+    top: 10rem;
+
+    @media (max-width: 768px) {
+      position: relative;
+      top: 0;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  // Container da Imagem com a Moldura
+  &__image-box {
+    position: relative;
+    z-index: 1; // Garante que a imagem fique sobre a moldura
+    margin-bottom: 3rem; // Espaço para os ícones abaixo
+
+    // A Foto
+    .bio__photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: $border-radius;
+      filter: grayscale(100%);
+      transition: filter 0.5s ease, transform 0.5s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+
+      &:hover {
+        filter: grayscale(0%);
+        transform: translate(-5px, -5px); // Move a imagem levemente para cima/esquerda
+      }
+    }
+
+    // A MOLDURA VERDE CORRIGIDA
+    .bio__frame {
+      content: '';
+      position: absolute;
+      top: 20px;   // Deslocamento para baixo
+      left: 20px;  // Deslocamento para direita
+      width: 100%; // Tamanho igual ao container da imagem
+      height: 100%;
+      border: 3px solid $color-accent; // Cor neon
+      border-radius: $border-radius;
+      z-index: -1; // Fica atrás da imagem
+      transition: transform 0.5s ease;
+      box-shadow: 0 0 15px rgba($color-accent, 0.2); // Brilho na moldura
+
+      // Animação sutil na moldura
+      animation: framePulse 4s ease-in-out infinite alternate;
+    }
+
+    // No hover da imagem, a moldura se move na direção oposta
+    &:hover .bio__frame {
+      transform: translate(10px, 10px);
+    }
+  }
+
+  // Tech Stack (Ícones)
+  .tech-stack {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    font-size: 2.8rem;
+    color: darken($color-text-main, 30%);
+
+    i {
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      &:hover {
+        color: $color-accent;
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 5px rgba($color-accent, 0.5));
+      }
+    }
+  }
+
+  // --- CONTEÚDO DO TEXTO ---
+  &__content {
+    // ... (estilos de texto, stats e botão iguais ao anterior)
+  }
+}
+
+// Animação da Moldura
+@keyframes framePulse {
+  0% { box-shadow: 0 0 15px rgba($color-accent, 0.2); }
+  100% { box-shadow: 0 0 25px rgba($color-accent, 0.5); border-color: lighten($color-accent, 10%); }
+}

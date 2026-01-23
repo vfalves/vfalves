@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Projetos - Victor Alves">
+    <title>Portfólio e Projetos | Victor Alves</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="portfolio-page">
+
+    <header class="navbar">
+        <a href="index.html" class="logo-link">
+            <img src="src/assets/img/logo-va.png" alt="Victor Alves Logo" class="logo-img">
+        </a>
+        
+        <div class="menu-wrapper">
+            <div class="menu-icon">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <nav class="dropdown-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Início</a></li>
+                    <li><a href="bio.html" class="nav-link">Biografia</a></li>
+                    <li><a href="portfolio.html" class="nav-link active">Portfólio</a></li>
+                    <li><a href="servicos.html" class="nav-link">Serviços</a></li>
+                    <li><a href="index.html#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="port-hero">
+            <div class="container">
+                <h1 class="port-title">Engenharia de Software <br> com <span class="highlight">Propósito</span>.</h1>
+                <p class="port-subtitle">
+                    Não escrevo apenas linhas de código; crio soluções que resolvem dores reais de negócio. Abaixo, detalho o processo de pensamento por trás de cada entrega.
+                </p>
+            </div>
+        </section>
+
+        <section class="projects-showcase">
+            <div class="container">
+                
+                <article class="project-item">
+                    <div class="project-content">
+                        <span class="project-cat">Fullstack Java</span>
+                        <h2>HSSE Management System</h2>
+                        
+                        <div class="project-story">
+                            <div class="story-block">
+                                <strong><i class="fa-solid fa-triangle-exclamation"></i> O Desafio</strong>
+                                <p>Gerenciar dados de segurança do trabalho via planilhas gerava inconsistência e atraso na tomada de decisão gerencial.</p>
+                            </div>
+                            <div class="story-block">
+                                <strong><i class="fa-solid fa-check-circle"></i> A Solução</strong>
+                                <p>Desenvolvi uma API robusta com <strong>Java Spring Boot</strong> para centralizar dados, garantindo integridade. O front-end consome esses dados para gerar dashboards em tempo real.</p>
+                            </div>
+                        </div>
+
+                        <div class="tech-badges">
+                            <span class="badge"><i class="fa-brands fa-java"></i> Java 17</span>
+                            <span class="badge"><i class="fa-solid fa-leaf"></i> Spring Boot</span>
+                            <span class="badge"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="#" class="btn btn-primary">Ver Case</a>
+                            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> Código</a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-image">
+                        <img src="https://picsum.photos/800/600?random=1" alt="Sistema HSSE">
+                    </div>
+                </article>
+
+                <article class="project-item reverse">
+                    <div class="project-content">
+                        <span class="project-cat">Front-end & UI Design</span>
+                        <h2>Neon E-commerce</h2>
+                        
+                        <div class="project-story">
+                            <div class="story-block">
+                                <strong><i class="fa-solid fa-triangle-exclamation"></i> O Desafio</strong>
+                                <p>Criar uma experiência de compra imersiva para público gamer, onde a performance e o visual "Dark Mode" eram cruciais.</p>
+                            </div>
+                            <div class="story-block">
+                                <strong><i class="fa-solid fa-check-circle"></i> A Solução</strong>
+                                <p>Implementei uma arquitetura CSS baseada em <strong>SASS</strong> para temas dinâmicos e JavaScript puro para micro-interações rápidas sem dependência de frameworks pesados.</p>
+                            </div>
+                        </div>
+
+                        <div class="tech-badges">
+                            <span class="badge"><i class="fa-brands fa-html5"></i> HTML5</span>
+                            <span class="badge"><i class="fa-brands fa-sass"></i> SASS</span>
+                            <span class="badge"><i class="fa-brands fa-js"></i> Vanilla JS</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="#" class="btn btn-primary">Ver Site</a>
+                            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> Código</a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-image">
+                        <img src="https://picsum.photos/800/600?random=2" alt="E-commerce Neon">
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="code-quality-section">
+            <div class="container quality-grid">
+                <div class="quality-text">
+                    <h2>Obcecado por <span class="highlight">Clean Code</span>.</h2>
+                    <p>Um software não deve apenas funcionar, ele deve ser sustentável. Aplico princípios de SOLID e Clean Architecture em todos os meus projetos.</p>
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-check"></i> Nomenclatura semântica e clara.</li>
+                        <li><i class="fa-solid fa-check"></i> Funções pequenas e de responsabilidade única.</li>
+                        <li><i class="fa-solid fa-check"></i> Estrutura de pastas escalável (7-1 Pattern).</li>
+                    </ul>
+                </div>
+
+                <div class="vscode-window">
+                    <div class="vscode-header">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="filename">PortfolioService.java</span>
+                    </div>
+                    <div class="vscode-body">
+<pre><code><span class="keyword">public class</span> <span class="class-name">CodeQuality</span> {
+
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="type">void</span> <span class="function">deliverExcellence</span>() {
+        <span class="type">boolean</span> isClean = <span class="keyword">true</span>;
+        <span class="type">boolean</span> isScalable = <span class="keyword">true</span>;
+
+        <span class="keyword">if</span> (isClean && isScalable) {
+            System.out.println(<span class="string">"Proudly delivered by Victor Alves"</span>);
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-cta">
+            <div class="container">
+                <h2>Gostou da minha abordagem técnica?</h2>
+                <a href="index.html#contato" class="btn btn-primary">Vamos Conversar</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Victor Alves. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+// --- PALETA DE CORES (Dark Modern) ---
+$color-bg: #0b0c10;          // Fundo principal (quase preto)
+$color-surface: #1f2833;     // Fundo de cards/seções
+$color-text-main: #c5c6c7;   // Texto principal (cinza claro para leitura confortável)
+$color-text-heading: #ffffff; // Títulos (branco puro)
+$color-accent: #66fcf1;      // Ciano Neon (Destaque principal)
+$color-accent-hover: #45a29e; // Variação do destaque
+
+// --- TIPOGRAFIA ---
+$font-primary: 'Inter', sans-serif;       // Corpo do texto (Leitura)
+$font-heading: 'Space Grotesk', sans-serif; // Títulos (Impacto moderno)
+
+// --- ESPAÇAMENTO & GRID ---
+$container-width: 1200px;
+$border-radius: 8px;
+$transition-std: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
